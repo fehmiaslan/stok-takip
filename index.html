@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stok Takip</title>
+    <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+        body { background: #f4f6f9; display: flex; justify-content: center; padding: 16px; }
+        #app { max-width: 480px; width: 100%; background: white; border-radius: 28px; padding: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); min-height: 90vh; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .header h1 { font-size: 22px; color: #1a1a2e; }
+        .btn { background: #2d6a4f; color: white; border: none; padding: 10px 16px; border-radius: 30px; font-size: 14px; font-weight: 600; cursor: pointer; width: 100%; text-align: center; margin-top: 6px; }
+        .btn-danger { background: #d62828; }
+        .btn-secondary { background: #457b9d; }
+        .btn-warning { background: #f4a261; color: #1a1a2e; }
+        .btn-outline { background: transparent; border: 2px solid #2d6a4f; color: #2d6a4f; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; width: auto; display: inline-block; }
+        .btn-block { display: block; width: 100%; margin-bottom: 8px; }
+        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 20px 0; }
+        .menu-card { background: #f8fafc; padding: 18px 8px; border-radius: 16px; text-align: center; border: 1px solid #e9ecef; cursor: pointer; transition: 0.2s; font-weight: 500; }
+        .menu-card:active { transform: scale(0.96); background: #e9ecef; }
+        .menu-card span { font-size: 28px; display: block; margin-bottom: 4px; }
+        .page { display: none; animation: fade 0.3s; }
+        .page.active { display: block; }
+        @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .product-item { background: white; border-radius: 16px; padding: 12px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; border: 1px solid #e9ecef; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+        .product-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 12px; background: #f1f3f5; }
+        .product-info { flex: 1; }
+        .product-info h4 { font-size: 16px; margin-bottom: 2px; }
+        .product-info p { font-size: 12px; color: #6c757d; margin: 2px 0; }
+        .product-info .stock { font-weight: 700; color: #2d6a4f; }
+        .back-btn { background: none; border: none; font-size: 24px; cursor: pointer; padding: 4px 8px; }
+        .flex { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+        .mt-10 { margin-top: 10px; }
+        .mb-10 { margin-bottom: 10px; }
+        input, textarea, select { width: 100%; padding: 12px; border: 1px solid #ced4da; border-radius: 12px; font-size: 14px; margin-bottom: 10px; background: #f8f9fa; }
+        label { font-weight: 600; font-size: 13px; color: #343a40; margin-bottom: 4px; display: block; }
+        .scanner-box { background: #000; border-radius: 16px; overflow: hidden; margin: 10px 0; min-height: 200px; position: relative; }
+        #scanner-container { width: 100%; }
+        .stat-card { background: #f8fafc; padding: 12px 16px; border-radius: 12px; margin-bottom: 8px; border-left: 4px solid #2d6a4f; }
+        .stat-card .title { font-weight: 600; }
+        .stat-card .sub { color: #6c757d; font-size: 12px; }
+        .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: #1a1a2e; color: white; padding: 12px 24px; border-radius: 50px; font-size: 14px; z-index: 999; display: none; box-shadow: 0 4px 12px rgba(0,0,0,0.3); max-width: 90%; text-align: center; }
+        .toast.show { display: block; }
+        .empty { color: #adb5bd; text-align: center; padding: 40px 0; }
+    </style>
+</head>
+<body>
+<div id="app">
+    <div class="header">
+        <h1>📦 Stok Takip</h1>
+        <button class="back-btn" id="globalBackBtn" style="display:none;" onclick="goHome()">✕</button>
+    </div>
+    <div id="toast" class="toast"></div>
+
+    <!-- ANA MENÜ -->
+    <div id="page-home" class="page active">
+        <div class="menu-grid">
+            <div class="menu-card" onclick="showPage('page-list')"><span>📋</span>Ürünler</div>
+            <div class="menu-card" onclick="showPage('page-scan')"><span>📸</span>Barkod Oku</div>
+            <div class="menu-card" onclick="showPage('page-stats')"><span>📊</span>İstatistikler</div>
+            <div class="menu-card" onclick="showPage('page-add')"><span>➕</span>Yeni Ürün</div>
+        </div>
+        <p style="font-size:12px; color:#adb5bd; text-align:center; margin-top:20px;">Toplam <span id="totalCount">0</span> ürün</p>
+        <button class="btn btn-danger btn-block" onclick="clearAllData()" style="margin-top:20px;">🗑️ Tüm Verileri Sil</button>
+    </div>
+
+    <!-- ÜRÜN LİSTESİ -->
+    <div id="page-list" class="page">
+        <input type="text" id="searchInput" placeholder="Ürün veya barkod ara..." oninput="renderList()">
+        <div id="productList"></div>
+        <button class="btn btn-secondary" onclick="goHome()">🔙 Ana Menü</button>
+    </div>
+
+    <!-- BARKOD OKU -->
+    <div id="page-scan" class="page">
+        <div id="scanner-container" class="scanner-box"></div>
+        <button class="btn btn-warning" id="startScanBtn">📸 Kamerayı Başlat</button>
+        <button class="btn btn-danger" id="stopScanBtn" style="display:none;">⏹️ Durdur</button>
+        <div id="scanResult" style="margin-top:10px; padding:10px; background:#f1f3f5; border-radius:12px; text-align:center;"></div>
+        <button class="btn btn-secondary" onclick="goHome()" style="margin-top:10px;">🔙 Ana Menü</button>
+    </div>
+
+    <!-- İSTATİSTİKLER -->
+    <div id="page-stats" class="page">
+        <h3>📈 En Çok Satılan</h3>
+        <div id="mostSold"></div>
+        <h3 style="margin-top:20px;">📉 En Az Satılan</h3>
+        <div id="leastSold"></div>
+        <button class="btn btn-secondary" onclick="goHome()" style="margin-top:20px;">🔙 Ana Menü</button>
+    </div>
+
+    <!-- YENİ ÜRÜN EKLE -->
+    <div id="page-add" class="page">
+        <label>Ürün Adı</label>
+        <input type="text" id="addName" placeholder="Örn: Çikolata">
+        <label>Barkod (son 5 hane)</label>
+        <input type="text" id="addBarcode" placeholder="12345">
+        <label>Kat</label>
+        <input type="text" id="addKat" placeholder="1. Kat">
+        <label>Raf</label>
+        <input type="text" id="addRaf" placeholder="Raf A3">
+        <label>Grup</label>
+        <input type="text" id="addGrup" placeholder="Atıştırmalık">
+        <label>Stok Miktarı</label>
+        <input type="number" id="addStock" value="10">
+        <label>Resim URL (isteğe bağlı)</label>
+        <input type="text" id="addImage" placeholder="https://... veya boş bırak">
+        <button class="btn" onclick="addProduct()">➕ Ürün Ekle</button>
+        <button class="btn btn-secondary" onclick="goHome()" style="margin-top:10px;">🔙 Ana Menü</button>
+    </div>
+</div>
+
+<script>
+    // ---- VERİTABANI (INDEXEDDB) ----
+    const DB_NAME = 'StokDB';
+    const STORE_NAME = 'urunler';
+    let db = null;
+
+    function openDB() {
+        return new Promise((resolve, reject) => {
+            const request = indexedDB.open(DB_NAME, 1);
+            request.onupgradeneeded = (e) => {
+                const db = e.target.result;
+                if (!db.objectStoreNames.contains(STORE_NAME)) {
+                    db.createObjectStore(STORE_NAME, { keyPath: 'id', autoIncrement: true });
+                }
+            };
+            request.onsuccess = (e) => { db = e.target.result; resolve(db); };
+            request.onerror = (e) => reject(e);
+        });
+    }
+
+    async function getProducts() {
+        return new Promise((resolve) => {
+            const tx = db.transaction(STORE_NAME, 'readonly');
+            const store = tx.objectStore(STORE_NAME);
+            const result = store.getAll();
+            result.onsuccess = () => resolve(result.result);
+            result.onerror = () => resolve([]);
+        });
+    }
+
+    async function saveProduct(product) {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.add(product);
+        await new Promise((resolve) => tx.oncomplete = resolve);
+    }
+
+    async function updateProduct(product) {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.put(product);
+        await new Promise((resolve) => tx.oncomplete = resolve);
+    }
+
+    async function deleteAllProducts() {
+        const tx = db.transaction(STORE_NAME, 'readwrite');
+        const store = tx.objectStore(STORE_NAME);
+        store.clear();
+        await new Promise((resolve) => tx.oncomplete = resolve);
+    }
+
+    // ---- TOAST ----
+    function showToast(msg) {
+        const t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(t._timer);
+        t._timer = setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // ---- SAYFA YÖNETİMİ ----
+    async function goHome() {
+        await showPage('page-home');
+    }
+
+    async function showPage(id) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        document.getElementById('globalBackBtn').style.display = (id === 'page-home') ? 'none' : 'block';
+        if (id === 'page-list') await renderList();
+        if (id === 'page-stats') await renderStats();
+        if (id === 'page-home') {
+            const products = await getProducts();
+            document.getElementById('totalCount').textContent = products.length;
+        }
+    }
+
+    // ---- ÜRÜN LİSTESİ ----
+    async function renderList() {
+        const products = await getProducts();
+        const search = document.getElementById('searchInput').value.toLowerCase();
+        const filtered = products.filter(p => 
+            p.name.toLowerCase().includes(search) || 
+            (p.barcode && p.barcode.includes(search))
+        );
+        const container = document.getElementById('productList');
+        if (filtered.length === 0) {
+            container.innerHTML = '<div class="empty">📭 Ürün bulunamadı</div>';
+            return;
+        }
+        container.innerHTML = filtered.map(p => `
+            <div class="product-item">
+                <img src="${p.image || 'data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'60\' height=\'60\'%3E%3Crect width=\'60\' height=\'60\' fill=\'%23f1f3f5\'/%3E%3Ctext x=\'10\' y=\'38\' font-size=\'24\' fill=\'%23adb5bd\'%3E📦%3C/text%3E%3C/svg%3E'}" alt="${p.name}">
+                <div class="product-info">
+                    <h4>${p.name}</h4>
+                    <p>📍 ${p.kat || '-'} / ${p.raf || '-'} / ${p.grup || '-'}</p>
+                    <p>🔢 ${p.barcode || 'Barkodsuz'}</p>
+                    <p class="stock">Stok: ${p.stock || 0} | Satış: ${p.sold || 0}</p>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    // ---- YENİ ÜRÜN EKLE ----
+    async function addProduct() {
+        const name = document.getElementById('addName').value.trim();
+        const barcode = document.getElementById('addBarcode').value.trim();
+        const kat = document.getElementById('addKat').value.trim();
+        const raf = document.getElementById('addRaf').value.trim();
+        const grup = document.getElementById('addGrup').value.trim();
+        const stock = parseInt(document.getElementById('addStock').value) || 0;
+        const image = document.getElementById('addImage').value.trim();
+
+        if (!name) { showToast('Ürün adı zorunlu'); return; }
+        await saveProduct({ name, barcode, kat, raf, grup, stock, sold: 0, image });
+        showToast('✅ Ürün eklendi');
+        document.getElementById('addName').value = '';
+        document.getElementById('addBarcode').value = '';
+        document.getElementById('addKat').value = '';
+        document.getElementById('addRaf').value = '';
+        document.getElementById('addGrup').value = '';
+        document.getElementById('addStock').value = '10';
+        document.getElementById('addImage').value = '';
+        const products = await getProducts();
+        document.getElementById('totalCount').textContent = products.length;
+    }
+
+    // ---- BARKOD OKUMA ----
+    let html5QrCode = null;
+    let isScanning = false;
+
+    document.getElementById('startScanBtn').addEventListener('click', async function() {
+        if (isScanning) return;
+        const container = document.getElementById('scanner-container');
+        if (html5QrCode) {
+            try { await html5QrCode.stop(); } catch(e) {}
+            html5QrCode = null;
+        }
+        container.innerHTML = '';
+        try {
+            html5QrCode = new Html5Qrcode("scanner-container");
+            const config = { fps: 10, qrbox: { width: 250, height: 250 } };
+            await html5QrCode.start(
+                { facingMode: "environment" },
+                config,
+                onScanSuccess,
+                onScanError
+            );
+            isScanning = true;
+            document.getElementById('startScanBtn').style.display = 'none';
+            document.getElementById('stopScanBtn').style.display = 'block';
+            document.getElementById('scanResult').innerHTML = '📷 Kamera açık, barkod okumak için bekliyor...';
+            showToast('📸 Kamera başlatıldı');
+        } catch(err) {
+            showToast('❌ Kamera açılamadı: ' + err.message);
+            console.error(err);
+        }
+    });
+
+    document.getElementById('stopScanBtn').addEventListener('click', async function() {
+        if (html5QrCode) {
+            try { await html5QrCode.stop(); } catch(e) {}
+            html5QrCode = null;
+        }
+        isScanning = false;
+        document.getElementById('startScanBtn').style.display = 'block';
+        document.getElementById('stopScanBtn').style.display = 'none';
+        document.getElementById('scanResult').innerHTML = '⏹️ Kamera durduruldu.';
+        showToast('⏹️ Kamera durduruldu');
+    });
+
+    async function onScanSuccess(decodedText, decodedResult) {
+        const barcode = decodedText.slice(-5);
+        document.getElementById('scanResult').innerHTML = `✅ Okunan barkod: <strong>${barcode}</strong>`;
+        
+        const products = await getProducts();
+        const found = products.find(p => p.barcode === barcode);
+        if (!found) {
+            showToast('❌ Bu barkodda ürün bulunamadı');
+            return;
+        }
+
+        found.stock = (found.stock || 0) - 1;
+        found.sold = (found.sold || 0) + 1;
+        await updateProduct(found);
+        showToast(`✅ ${found.name} stok düşürüldü (kalan: ${found.stock})`);
+        document.getElementById('scanResult').innerHTML += `<br>📦 ${found.name} | Yeni stok: ${found.stock}`;
+    }
+
+    function onScanError(err) {
+        // Hata olursa sessiz geç
+    }
+
+    // ---- İSTATİSTİKLER ----
+    async function renderStats() {
+        const products = await getProducts();
+        const sorted = [...products].sort((a, b) => (b.sold || 0) - (a.sold || 0));
+        const most = sorted.filter(p => (p.sold || 0) > 0).slice(0, 5);
+        const least = sorted.filter(p => (p.sold || 0) > 0).slice(-5).reverse();
+
+        const mostDiv = document.getElementById('mostSold');
+        if (most.length === 0) mostDiv.innerHTML = '<div class="empty">Henüz satış yok</div>';
+        else {
+            mostDiv.innerHTML = most.map(p => `
+                <div class="stat-card"><span class="title">${p.name}</span> <span class="sub">${p.sold} adet satıldı</span></div>
+            `).join('');
+        }
+
+        const leastDiv = document.getElementById('leastSold');
+        if (least.length === 0) leastDiv.innerHTML = '<div class="empty">Henüz satış yok</div>';
+        else {
+            leastDiv.innerHTML = least.map(p => `
+                <div class="stat-card"><span class="title">${p.name}</span> <span class="sub">${p.sold} adet satıldı</span></div>
+            `).join('');
+        }
+    }
+
+    // ---- TÜM VERİLERİ SİL ----
+    async function clearAllData() {
+        if (!confirm('Tüm ürünler silinecek, emin misiniz?')) return;
+        await deleteAllProducts();
+        showToast('🗑️ Tüm veriler silindi');
+        document.getElementById('totalCount').textContent = '0';
+        await renderList();
+    }
+
+    // ---- BAŞLAT ----
+    window.onload = async function() {
+        await openDB();
+        const products = await getProducts();
+        document.getElementById('totalCount').textContent = products.length;
+        if (products.length === 0) {
+            const sample = [
+                { name: 'Çikolata', barcode: '12345', kat: '1. Kat', raf: 'A3', grup: 'Atıştırmalık', stock: 20, sold: 0, image: '' },
+                { name: 'Süt', barcode: '67890', kat: '2. Kat', raf: 'B1', grup: 'Süt Ürünleri', stock: 15, sold: 0, image: '' },
+                { name: 'Ekmek', barcode: '11111', kat: '1. Kat', raf: 'C2', grup: 'Unlu Mamüller', stock: 30, sold: 0, image: '' }
+            ];
+            for (const item of sample) {
+                await saveProduct(item);
+            }
+            document.getElementById('totalCount').textContent = '3';
+            showToast('📦 Örnek ürünler eklendi');
+        }
+    };
+</script>
+</body>
+</html>
