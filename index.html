@@ -7,17 +7,65 @@
     <script src="https://unpkg.com/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
     <style>
         /* ===== GENEL ===== */
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-        body { background: #f0f2f5; display: flex; justify-content: center; padding: 16px; min-height: 100vh; background-size: cover; background-position: center; background-repeat: no-repeat; transition: background 0.5s ease; }
-        #app { max-width: 480px; width: 100%; background: rgba(255,255,255,0.92); backdrop-filter: blur(8px); border-radius: 32px; padding: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.15); min-height: 90vh; display: flex; flex-direction: column; }
-        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 12px; border-bottom: 1px solid rgba(0,0,0,0.06); }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            background: #f0f2f5;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            padding: 16px;
+            min-height: 100vh;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            transition: background 0.5s ease;
+        }
+        #app {
+            max-width: 480px;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 32px;
+            padding: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            min-height: 90vh;
+            display: flex;
+            flex-direction: column;
+            transition: background 0.3s;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(0,0,0,0.06);
+        }
         .header h1 { font-size: 24px; font-weight: 700; color: #1a1a2e; letter-spacing: -0.5px; }
         .header h1 span { color: #2d6a4f; }
         .back-btn { background: none; border: none; font-size: 24px; cursor: pointer; padding: 4px 8px; color: #6c757d; transition: transform 0.2s; }
         .back-btn:active { transform: scale(0.85); }
 
         /* ===== BUTONLAR (Özelleştirilebilir) ===== */
-        .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; background: #2d6a4f; color: white; border: none; padding: 12px 20px; border-radius: 30px; font-size: 15px; font-weight: 600; cursor: pointer; transition: all 0.2s; width: 100%; text-align: center; margin-top: 6px; }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #2d6a4f;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 30px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            width: 100%;
+            text-align: center;
+            margin-top: 6px;
+        }
         .btn:active { transform: scale(0.96); opacity: 0.9; }
         .btn-danger { background: #d62828; }
         .btn-secondary { background: #457b9d; }
@@ -27,9 +75,26 @@
         .btn-block { display: flex; width: 100%; margin-bottom: 8px; }
 
         /* ===== MENÜ KARTLARI ===== */
-        .menu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 20px 0; }
-        .menu-card { background: rgba(255,255,255,0.7); backdrop-filter: blur(4px); padding: 20px 12px; border-radius: 20px; text-align: center; border: 1px solid rgba(0,0,0,0.06); cursor: pointer; transition: all 0.2s; font-weight: 500; color: #1a1a2e; }
-        .menu-card:active { transform: scale(0.94); background: rgba(255,255,255,0.9); }
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        .menu-card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            padding: 20px 12px;
+            border-radius: 20px;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+            color: #1a1a2e;
+        }
+        .menu-card:active { transform: scale(0.94); background: rgba(255,255,255,0.8); }
         .menu-card span { font-size: 32px; display: block; margin-bottom: 6px; }
 
         /* ===== SAYFALAR ===== */
@@ -38,7 +103,18 @@
         @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
 
         /* ===== ÜRÜN LİSTESİ ===== */
-        .product-item { background: white; border-radius: 16px; padding: 12px 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 12px; border: 1px solid #e9edf2; box-shadow: 0 2px 6px rgba(0,0,0,0.02); transition: 0.15s; }
+        .product-item {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(4px);
+            border-radius: 16px;
+            padding: 12px 14px;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border: 1px solid rgba(0,0,0,0.05);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        }
         .product-item img { width: 56px; height: 56px; object-fit: cover; border-radius: 12px; background: #f1f3f5; flex-shrink: 0; }
         .product-info { flex: 1; min-width: 0; }
         .product-info h4 { font-size: 16px; font-weight: 600; margin-bottom: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -47,15 +123,12 @@
         .product-actions { display: flex; gap: 6px; flex-shrink: 0; }
         .product-actions button { background: none; border: none; font-size: 20px; cursor: pointer; padding: 4px 6px; border-radius: 8px; transition: 0.15s; }
         .product-actions .edit-btn { color: #457b9d; }
-        .product-actions .edit-btn:active { background: #e9edf2; }
         .product-actions .delete-btn { color: #d62828; }
-        .product-actions .delete-btn:active { background: #fde8e8; }
 
         /* ===== MODAL ===== */
         .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); backdrop-filter: blur(4px); justify-content: center; align-items: center; z-index: 1000; padding: 20px; }
         .modal-overlay.active { display: flex; }
-        .modal-box { background: white; max-width: 420px; width: 100%; border-radius: 28px; padding: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.3); animation: modalPop 0.25s ease; max-height: 90vh; overflow-y: auto; }
-        @keyframes modalPop { from { opacity: 0; transform: scale(0.9); } to { opacity: 1; transform: scale(1); } }
+        .modal-box { background: white; max-width: 420px; width: 100%; border-radius: 28px; padding: 24px; box-shadow: 0 30px 60px rgba(0,0,0,0.3); max-height: 90vh; overflow-y: auto; }
         .modal-box h2 { font-size: 20px; margin-bottom: 16px; color: #1a1a2e; }
         .modal-box label { font-weight: 600; font-size: 13px; color: #343a40; display: block; margin-bottom: 4px; }
         .modal-box input, .modal-box select { width: 100%; padding: 12px; border: 1px solid #ced4da; border-radius: 12px; font-size: 14px; margin-bottom: 12px; background: #f8f9fa; }
@@ -64,16 +137,27 @@
         .modal-box .image-preview { width: 100%; max-height: 150px; object-fit: contain; border-radius: 12px; background: #f1f3f5; margin-bottom: 10px; }
 
         /* ===== AYARLAR ===== */
-        .settings-item { background: rgba(255,255,255,0.7); padding: 16px 18px; border-radius: 16px; margin-bottom: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+        .settings-item {
+            background: rgba(255,255,255,0.6);
+            backdrop-filter: blur(4px);
+            padding: 16px 18px;
+            border-radius: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+        }
         .settings-item .label { font-weight: 500; flex: 1; min-width: 100px; }
         .settings-item .desc { font-size: 12px; color: #6c757d; width: 100%; }
         .settings-item input[type="color"] { width: 40px; height: 40px; border: none; padding: 0; cursor: pointer; }
+        .settings-item input[type="range"] { flex: 1; min-width: 100px; }
         .settings-item select { padding: 8px 12px; border-radius: 30px; border: 1px solid #ced4da; background: #f8f9fa; font-size: 13px; }
         .settings-item input[type="file"] { display: none; }
         .file-label { background: #457b9d; color: white; padding: 6px 16px; border-radius: 30px; font-size: 13px; cursor: pointer; display: inline-block; }
 
         /* ===== ARA SAYFASI ===== */
-        .search-result { background: white; border-radius: 16px; padding: 20px; margin-top: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
+        .search-result { background: rgba(255,255,255,0.8); backdrop-filter: blur(4px); border-radius: 16px; padding: 20px; margin-top: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         .search-result img { width: 100%; max-height: 200px; object-fit: contain; border-radius: 12px; background: #f1f3f5; margin-bottom: 12px; }
         .search-result .info { display: flex; flex-direction: column; gap: 6px; }
         .search-result .info .row { display: flex; justify-content: space-between; padding: 4px 0; border-bottom: 1px solid #f1f3f5; }
@@ -81,11 +165,39 @@
         .search-result .info .label { font-weight: 600; color: #343a40; }
         .search-result .info .value { color: #1a1a2e; }
 
-        /* ===== ALT ŞERİT (Ana Sayfa) ===== */
-        .bottom-bar { margin-top: auto; display: flex; justify-content: space-around; padding: 12px 0 4px; border-top: 1px solid rgba(0,0,0,0.06); gap: 6px; flex-wrap: wrap; }
-        .bottom-bar .item { display: flex; flex-direction: column; align-items: center; font-size: 12px; color: #343a40; cursor: pointer; padding: 6px 12px; border-radius: 30px; background: rgba(255,255,255,0.5); transition: 0.2s; flex: 1; min-width: 60px; }
-        .bottom-bar .item:active { background: rgba(255,255,255,0.8); transform: scale(0.96); }
-        .bottom-bar .item span { font-size: 22px; }
+        /* ===== ALT ŞERİTLER (Kayan) ===== */
+        .marquee-container {
+            margin-top: auto;
+            padding-top: 12px;
+            border-top: 1px solid rgba(0,0,0,0.06);
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .marquee-item {
+            background: rgba(255,255,255,0.4);
+            backdrop-filter: blur(4px);
+            padding: 6px 12px;
+            border-radius: 30px;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 13px;
+            color: #1a1a2e;
+            cursor: pointer;
+            transition: 0.2s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .marquee-item:active { background: rgba(255,255,255,0.7); transform: scale(0.98); }
+        .marquee-item .marquee-text {
+            display: inline-block;
+            animation: scroll 25s linear infinite;
+            padding-left: 100%;
+        }
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100%); }
+        }
+        .marquee-item .icon { margin-right: 6px; }
 
         /* ===== DİĞER ===== */
         .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); background: #1a1a2e; color: white; padding: 12px 24px; border-radius: 50px; font-size: 14px; z-index: 999; display: none; box-shadow: 0 8px 24px rgba(0,0,0,0.3); max-width: 90%; text-align: center; }
@@ -94,7 +206,7 @@
         .empty { color: #adb5bd; text-align: center; padding: 40px 0; font-size: 15px; }
         .scanner-box { background: #000; border-radius: 16px; overflow: hidden; margin: 10px 0; min-height: 200px; position: relative; }
         #scanner-container { width: 100%; }
-        .stat-card { background: rgba(255,255,255,0.7); padding: 12px 16px; border-radius: 12px; margin-bottom: 8px; border-left: 4px solid #2d6a4f; }
+        .stat-card { background: rgba(255,255,255,0.6); backdrop-filter: blur(4px); padding: 12px 16px; border-radius: 12px; margin-bottom: 8px; border-left: 4px solid #2d6a4f; }
         .stat-card .title { font-weight: 600; }
         .stat-card .sub { color: #6c757d; font-size: 12px; }
 
@@ -121,23 +233,24 @@
         </div>
         <p style="font-size:13px; color:#adb5bd; text-align:center; margin-top:20px;">Toplam <span id="totalCount">0</span> ürün</p>
 
-        <!-- Alt Şerit -->
-        <div class="bottom-bar">
-            <div class="item" onclick="window.open('https://www.accuweather.com/tr/weather-forecast/istanbul/319128?lang=tr','_blank')">
-                <span>☀️</span> Hava
+        <!-- Alt Şeritler (Kayan) -->
+        <div class="marquee-container">
+            <!-- Hava Durumu -->
+            <div class="marquee-item" id="weatherMarquee" onclick="window.open('https://www.accuweather.com/tr/weather-forecast/istanbul/319128?lang=tr','_blank')">
+                <span class="icon">☀️</span>
+                <span class="marquee-text" id="weatherText">🌤 İstanbul 25°C • Ankara 22°C • Antalya 28°C • Kıbrıs 26°C • İzmir 24°C</span>
             </div>
-            <div class="item" onclick="window.open('https://www.haremaltin.com/doviz-kurlari','_blank')">
-                <span>💰</span> Döviz
-            </div>
-            <div class="item" onclick="window.open('https://www.cnnturk.com/son-dakika','_blank')">
-                <span>📰</span> Son Dakika
+            <!-- Son Dakika Haberleri -->
+            <div class="marquee-item" id="newsMarquee" onclick="window.open('https://www.cnnturk.com/son-dakika','_blank')">
+                <span class="icon">📰</span>
+                <span class="marquee-text" id="newsText">📰 Son Dakika: Asgari ücret artışı görüşmeleri başladı • İstanbul'da trafik yoğunluğu arttı • Dolar 27 TL seviyesinde • Yaz sıcakları rekor kırdı • Yeni eğitim yılı hazırlıkları • Dünya genelinde hava kirliliği uyarısı • Türk Lirası değer kazandı • İhracat rekoru kırıldı • İstanbul Havalimanı'nda yoğunluk • Emekli maaşlarına zam sinyali</span>
             </div>
         </div>
     </div>
 
     <!-- ===== ÜRÜN LİSTESİ ===== -->
     <div id="page-list" class="page">
-        <input type="text" id="searchInput" placeholder="🔍 Ürün veya barkod ara..." oninput="renderList()" style="width:100%; padding:12px; border:1px solid #ced4da; border-radius:12px; font-size:14px; margin-bottom:12px; background:#f8f9fa;">
+        <input type="text" id="searchInput" placeholder="🔍 Ürün veya barkod ara..." oninput="renderList()" style="width:100%; padding:12px; border:1px solid #ced4da; border-radius:12px; font-size:14px; margin-bottom:12px; background:rgba(255,255,255,0.6); backdrop-filter:blur(4px);">
         <div id="productList"></div>
         <button class="btn btn-secondary" onclick="goHome()">🔙 Ana Menü</button>
     </div>
@@ -147,14 +260,14 @@
         <div id="scanner-container" class="scanner-box"></div>
         <button class="btn btn-warning" id="startScanBtn">📸 Kamerayı Başlat</button>
         <button class="btn btn-danger" id="stopScanBtn" style="display:none;">⏹️ Durdur</button>
-        <div id="scanResult" style="margin-top:12px; padding:14px; background:rgba(255,255,255,0.6); border-radius:16px; text-align:center; font-size:14px;"></div>
+        <div id="scanResult" style="margin-top:12px; padding:14px; background:rgba(255,255,255,0.6); backdrop-filter:blur(4px); border-radius:16px; text-align:center; font-size:14px;"></div>
         <button class="btn btn-secondary" onclick="goHome()" style="margin-top:12px;">🔙 Ana Menü</button>
     </div>
 
     <!-- ===== ARA SAYFASI ===== -->
     <div id="page-search" class="page">
         <div style="display:flex; gap:8px; margin-bottom:12px;">
-            <input type="text" id="searchBarcode" placeholder="Barkod son 5 hanesi" style="flex:1; padding:12px; border:1px solid #ced4da; border-radius:30px; font-size:14px; background:#f8f9fa;">
+            <input type="text" id="searchBarcode" placeholder="Barkod son 5 hanesi" style="flex:1; padding:12px; border:1px solid #ced4da; border-radius:30px; font-size:14px; background:rgba(255,255,255,0.6); backdrop-filter:blur(4px);">
             <button class="btn btn-sm" onclick="searchProduct()" style="width:auto; padding:12px 24px; margin:0;">Ara</button>
         </div>
         <div id="searchResult"></div>
@@ -188,7 +301,7 @@
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
             <button class="btn btn-sm" onclick="document.getElementById('addImageInput').click()" style="width:auto;">📷 Resim Seç</button>
             <span id="addImageFileName" style="font-size:12px; color:#6c757d;">Dosya seçilmedi</span>
-            <input type="file" id="addImageInput" accept="image/*" capture="environment" style="display:none;" onchange="handleAddImage(event)">
+            <input type="file" id="addImageInput" accept="image/*" style="display:none;" onchange="handleAddImage(event)">
         </div>
         <div id="addImagePreview" style="display:none; margin-bottom:10px;"><img id="addImagePreviewImg" style="width:100%; max-height:150px; object-fit:contain; border-radius:12px; background:#f1f3f5;"></div>
         <button class="btn" onclick="addProduct()">➕ Ürün Ekle</button>
@@ -199,11 +312,11 @@
     <div id="page-settings" class="page">
         <h3 style="margin-bottom:16px;">🖌️ Buton Özelleştirme</h3>
         <div class="settings-item">
-            <span class="label">Buton Rengi</span>
+            <span class="label">Renk</span>
             <input type="color" id="btnColor" value="#2d6a4f" onchange="applyButtonStyle()">
         </div>
         <div class="settings-item">
-            <span class="label">Yazı Fontu</span>
+            <span class="label">Font</span>
             <select id="btnFont" onchange="applyButtonStyle()">
                 <option value="Arial, sans-serif">Arial</option>
                 <option value="Helvetica, sans-serif">Helvetica</option>
@@ -214,11 +327,31 @@
             </select>
         </div>
         <div class="settings-item">
-            <span class="label">Buton Stili</span>
-            <select id="btnStyle" onchange="applyButtonStyle()">
-                <option value="rounded">Yuvarlak (default)</option>
-                <option value="square">Kare</option>
-                <option value="shadow">Gölgeli</option>
+            <span class="label">Yuvarlaklık</span>
+            <input type="range" id="btnRadius" min="0" max="50" value="30" oninput="applyButtonStyle()">
+            <span id="btnRadiusVal">30px</span>
+        </div>
+        <div class="settings-item">
+            <span class="label">Gölge Büyüklüğü</span>
+            <input type="range" id="btnShadow" min="0" max="20" value="4" oninput="applyButtonStyle()">
+            <span id="btnShadowVal">4px</span>
+        </div>
+        <div class="settings-item">
+            <span class="label">Gradient Renk (isteğe bağlı)</span>
+            <input type="color" id="btnGradient" value="#2d6a4f" onchange="applyButtonStyle()">
+            <span style="font-size:12px; color:#6c757d;">İkinci renk</span>
+        </div>
+        <div class="settings-item">
+            <span class="label">Border Kalınlığı</span>
+            <input type="range" id="btnBorder" min="0" max="5" value="0" oninput="applyButtonStyle()">
+            <span id="btnBorderVal">0px</span>
+        </div>
+        <div class="settings-item">
+            <span class="label">Yazı Stili</span>
+            <select id="btnWeight" onchange="applyButtonStyle()">
+                <option value="300">İnce</option>
+                <option value="500" selected>Normal</option>
+                <option value="700">Kalın</option>
             </select>
         </div>
 
@@ -239,7 +372,7 @@
 
         <div class="settings-item">
             <span class="label">ℹ️ Uygulama Hakkında</span>
-            <span>Stok Takip v2.2 • Kod ile</span>
+            <span>Stok Takip v2.3 • Kod ile</span>
         </div>
         <button class="btn btn-secondary" onclick="goHome()" style="margin-top:20px;">🔙 Ana Menü</button>
     </div>
@@ -265,7 +398,7 @@
             <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
                 <button class="btn btn-sm" onclick="document.getElementById('editImageInput').click()" style="width:auto;">📷 Resmi Değiştir</button>
                 <span id="editImageFileName" style="font-size:12px; color:#6c757d;">Mevcut resim korunur</span>
-                <input type="file" id="editImageInput" accept="image/*" capture="environment" style="display:none;" onchange="handleEditImage(event)">
+                <input type="file" id="editImageInput" accept="image/*" style="display:none;" onchange="handleEditImage(event)">
             </div>
             <div class="btn-group">
                 <button class="btn btn-secondary" onclick="closeEditModal()">İptal</button>
@@ -285,7 +418,7 @@
 
     function openDB() {
         return new Promise((resolve, reject) => {
-            const request = indexedDB.open(DB_NAME, 2); // sürüm 2
+            const request = indexedDB.open(DB_NAME, 2);
             request.onupgradeneeded = (e) => {
                 const db = e.target.result;
                 if (!db.objectStoreNames.contains(STORE_NAME)) {
@@ -414,42 +547,69 @@
     }
 
     // ============================================================
-    // BUTON ÖZELLEŞTİRME
+    // BUTON ÖZELLEŞTİRME (Zengin)
     // ============================================================
     function applyButtonStyle() {
         const color = document.getElementById('btnColor').value;
         const font = document.getElementById('btnFont').value;
-        const style = document.getElementById('btnStyle').value;
+        const radius = document.getElementById('btnRadius').value;
+        const shadow = document.getElementById('btnShadow').value;
+        const gradient = document.getElementById('btnGradient').value;
+        const border = document.getElementById('btnBorder').value;
+        const weight = document.getElementById('btnWeight').value;
 
         localStorage.setItem('btnColor', color);
         localStorage.setItem('btnFont', font);
-        localStorage.setItem('btnStyle', style);
+        localStorage.setItem('btnRadius', radius);
+        localStorage.setItem('btnShadow', shadow);
+        localStorage.setItem('btnGradient', gradient);
+        localStorage.setItem('btnBorder', border);
+        localStorage.setItem('btnWeight', weight);
+
+        document.getElementById('btnRadiusVal').textContent = radius + 'px';
+        document.getElementById('btnShadowVal').textContent = shadow + 'px';
+        document.getElementById('btnBorderVal').textContent = border + 'px';
 
         const buttons = document.querySelectorAll('.btn:not(.btn-danger):not(.btn-secondary):not(.btn-warning):not(.btn-outline)');
+        const gradientStyle = `linear-gradient(135deg, ${color}, ${gradient})`;
         buttons.forEach(btn => {
-            btn.style.backgroundColor = color;
+            btn.style.background = (gradient === color) ? color : gradientStyle;
             btn.style.fontFamily = font;
-            if (style === 'rounded') btn.style.borderRadius = '30px';
-            else if (style === 'square') btn.style.borderRadius = '8px';
-            else if (style === 'shadow') {
-                btn.style.borderRadius = '30px';
-                btn.style.boxShadow = '0 4px 12px rgba(0,0,0,0.2)';
-            }
+            btn.style.borderRadius = radius + 'px';
+            btn.style.boxShadow = shadow === '0' ? 'none' : `0 ${shadow}px ${shadow*2}px rgba(0,0,0,0.2)`;
+            btn.style.borderWidth = border + 'px';
+            btn.style.borderStyle = border > 0 ? 'solid' : 'none';
+            btn.style.borderColor = color;
+            btn.style.fontWeight = weight;
         });
-        // özel sınıfları koru
-        document.querySelectorAll('.btn-secondary').forEach(b => { b.style.backgroundColor = '#457b9d'; b.style.fontFamily = font; });
-        document.querySelectorAll('.btn-danger').forEach(b => { b.style.backgroundColor = '#d62828'; b.style.fontFamily = font; });
-        document.querySelectorAll('.btn-warning').forEach(b => { b.style.backgroundColor = '#f4a261'; b.style.fontFamily = font; });
-        document.querySelectorAll('.btn-outline').forEach(b => { b.style.backgroundColor = 'transparent'; b.style.fontFamily = font; b.style.borderColor = color; b.style.color = color; });
+        // Özel sınıfları koru
+        document.querySelectorAll('.btn-secondary').forEach(b => { b.style.fontFamily = font; b.style.borderRadius = radius + 'px'; });
+        document.querySelectorAll('.btn-danger').forEach(b => { b.style.fontFamily = font; b.style.borderRadius = radius + 'px'; });
+        document.querySelectorAll('.btn-warning').forEach(b => { b.style.fontFamily = font; b.style.borderRadius = radius + 'px'; });
+        document.querySelectorAll('.btn-outline').forEach(b => { 
+            b.style.fontFamily = font; 
+            b.style.borderRadius = radius + 'px'; 
+            b.style.borderColor = color; 
+            b.style.color = color;
+            b.style.background = 'transparent';
+        });
     }
 
     function loadButtonStyle() {
         const color = localStorage.getItem('btnColor') || '#2d6a4f';
         const font = localStorage.getItem('btnFont') || 'Arial, sans-serif';
-        const style = localStorage.getItem('btnStyle') || 'rounded';
+        const radius = localStorage.getItem('btnRadius') || '30';
+        const shadow = localStorage.getItem('btnShadow') || '4';
+        const gradient = localStorage.getItem('btnGradient') || '#2d6a4f';
+        const border = localStorage.getItem('btnBorder') || '0';
+        const weight = localStorage.getItem('btnWeight') || '500';
         document.getElementById('btnColor').value = color;
         document.getElementById('btnFont').value = font;
-        document.getElementById('btnStyle').value = style;
+        document.getElementById('btnRadius').value = radius;
+        document.getElementById('btnShadow').value = shadow;
+        document.getElementById('btnGradient').value = gradient;
+        document.getElementById('btnBorder').value = border;
+        document.getElementById('btnWeight').value = weight;
         applyButtonStyle();
     }
 
@@ -516,7 +676,6 @@
         if (!name) { showToast('❌ Ürün adı zorunlu'); return; }
         await saveProduct({ name, barcode, kat, raf, grup, stock, sold: 0, image });
         showToast('✅ Ürün eklendi');
-        // Formu temizle
         document.getElementById('addName').value = '';
         document.getElementById('addBarcode').value = '';
         document.getElementById('addKat').value = '';
@@ -559,7 +718,6 @@
         document.getElementById('editRaf').value = p.raf || '';
         document.getElementById('editGrup').value = p.grup || '';
         document.getElementById('editStock').value = p.stock || 0;
-        // Resim göster
         if (p.image) {
             document.getElementById('editImagePreviewImg').src = p.image;
             document.getElementById('editImagePreviewContainer').style.display = 'block';
@@ -606,7 +764,6 @@
         const existing = products.find(p => p.id === editingId);
         if (!existing) { showToast('❌ Ürün bulunamadı'); return; }
 
-        // Resmi güncelle: eğer yeni resim yüklendiyse onu kullan, yoksa eskiyi koru
         const image = editImageData || existing.image || '';
         const updated = { ...existing, name, barcode, kat, raf, grup, stock, image };
         await updateProduct(updated);
@@ -779,7 +936,7 @@
         await openDB();
         loadBackground();
         loadButtonStyle();
-        // Kayıtlı arka plan varsa inputa yaz
+        // Kayıtlı arka plan varsa göster
         const savedBg = localStorage.getItem('bgImageData');
         if (savedBg) {
             document.getElementById('bgPreviewImg').src = savedBg;
